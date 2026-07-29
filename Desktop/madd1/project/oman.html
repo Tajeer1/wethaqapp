@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>هذي عُمان · This is Oman — سلسلة وثائقية</title>
 <link rel="stylesheet" href="colors_and_type.css" />
-<link rel="preload" as="image" href="assets/oman/hero-camels.png" />
+<link rel="preload" as="image" href="assets/oman/hero-camels.jpg" />
 <style>
   /* FatimahArabic — brand display face */
   @font-face { font-family:'FatimahArabic'; font-weight:300; font-style:normal; font-display:swap; src:url('fonts/FatimahArabicITF-Light.otf') format('opentype'); }
@@ -21,9 +21,9 @@
     --fg:#211C16; --muted:#7A6F60; --hair:rgba(33,28,22,0.12);
     --orange:#DD6E2B; --orange-2:#C85E22; --blue:#2E6CB0; --green:#3C6B49;
     --ink:#16130F; --paper:#F6F1E8; --sand:#C4A06A;
-    --font-disp:'FatimahArabic','IBM Plex Sans Arabic',sans-serif;
-    --font-body:'IBM Plex Sans Arabic','FatimahArabic',sans-serif;
-    --font-latin:'Inter',system-ui,sans-serif;
+    --font-disp:'FatimahArabic',sans-serif;
+    --font-body:'FatimahArabic',sans-serif;
+    --font-latin:'FatimahArabic',sans-serif;
     --wrap:1240px;
     --ease:cubic-bezier(0.22,0.61,0.36,1);
   }
@@ -80,7 +80,7 @@
   .nav {
     display:flex; align-items:center; gap:2px;
     background:#F4F4F5; padding:5px; border-radius:999px;
-    font-family:'FatimahArabic','IBM Plex Sans Arabic','Inter',sans-serif;
+    font-family:'FatimahArabic',sans-serif;
   }
   .nav a {
     font-size:14px; font-weight:500; letter-spacing:-0.005em; color:#0A0A0A;
@@ -93,7 +93,7 @@
     width:40px; height:40px; border-radius:50%; border:none; background:#F4F4F5; color:#0A0A0A;
     cursor:pointer; display:inline-flex; align-items:center; justify-content:center;
     transition:background .2s ease, transform .15s ease;
-    font-family:'Inter',system-ui,sans-serif; font-size:13px; font-weight:600; padding:0;
+    font-family:'FatimahArabic',sans-serif; font-size:13px; font-weight:600; padding:0;
   }
   .icon-btn:hover { background:#ECECF0; transform:translateY(-1px); }
   .icon-btn svg { width:18px; height:18px; display:block; }
@@ -110,24 +110,16 @@
 
   /* ============================ HERO ============================ */
   .hero {
-    position:relative; padding:96px 0 64px; min-height:clamp(520px,70vh,780px);
-    display:flex; align-items:flex-end;
-    isolation:isolate; color:#fff;
+    position:relative; padding:24px clamp(16px,5vw,90px) 8px; display:block; color:#fff;
   }
   .hero-bg {
-    position:absolute; top:24px; bottom:24px; left:0; right:0; z-index:-2;
-    background:#0c0a08; border-radius:36px; overflow:hidden;
+    position:relative; width:100%; max-width:1200px; margin:0 auto; aspect-ratio:16 / 9; background:#0c0a08;
+    border-radius:36px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,.24);
   }
-  .hero-bg img { width:100%; height:100%; object-fit:cover; object-position:50% 38%; opacity:.92; transform:scale(1.05); animation:slowzoom 18s ease-out forwards; }
+  .hero-bg img { width:100%; height:100%; display:block; object-fit:cover; opacity:1; transform:none; animation:none; }
   @keyframes slowzoom { to { transform:scale(1); } }
-  .hero::after {
-    content:""; position:absolute; top:24px; bottom:24px; left:0; right:0; z-index:-1; pointer-events:none;
-    border-radius:36px;
-    background:
-      radial-gradient(120% 90% at 50% 44%, rgba(0,0,0,0.10) 0%, rgba(0,0,0,0.42) 62%, rgba(0,0,0,0.62) 100%),
-      linear-gradient(180deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.38) 60%, rgba(0,0,0,0.60) 100%);
-  }
-  .hero-inner { padding-top:120px; padding-bottom:56px; width:100%; }
+  .hero::after { content:none; }
+  .hero-inner { display:none; }
   .hero-kick { display:flex; align-items:center; gap:14px; margin-bottom:22px; }
   .hero-kick .eyebrow { color:#fff; opacity:.85; }
   .hero-kick .rule { height:1px; width:54px; background:rgba(255,255,255,.5); }
@@ -233,8 +225,28 @@
   .eps-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
   @media (max-width:960px){ .eps-grid{ grid-template-columns:repeat(2,1fr); } }
   @media (max-width:600px){ .eps-grid{ grid-template-columns:1fr; } }
-  .ep { display:flex; flex-direction:column; cursor:pointer; }
+  .ep { display:flex; flex-direction:column; cursor:pointer; position:relative; }
   .ep[data-locked="1"] { cursor:default; }
+  .ep-tools { position:absolute; top:10px; inset-inline-end:10px; z-index:6; display:flex; gap:6px; }
+  .ep-tool { width:34px; height:34px; border-radius:9px; border:none; cursor:pointer; background:rgba(10,10,10,.82); color:#fff; font-size:15px; line-height:1; display:flex; align-items:center; justify-content:center; box-shadow:0 3px 10px rgba(0,0,0,.3); }
+  .ep-tool:hover { background:#DD6E2B; }
+  .ep-tool.del:hover { background:#E0533B; }
+  .ep-add { grid-column:span 1; min-height:180px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; cursor:pointer; border:2px dashed rgba(221,110,43,.5); border-radius:16px; background:rgba(221,110,43,.05); color:#DD6E2B; font-family:var(--font-body); font-weight:700; font-size:15px; }
+  .ep-add:hover { background:rgba(221,110,43,.12); border-color:#DD6E2B; }
+  .ep-add-plus { width:44px; height:44px; border-radius:50%; background:#DD6E2B; color:#fff; font-size:28px; line-height:42px; text-align:center; }
+  .season-add { color:#DD6E2B !important; }
+  .om-modal { position:fixed; inset:0; z-index:100001; background:rgba(6,6,6,.72); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; padding:24px; }
+  .om-card { width:min(440px,100%); max-height:88vh; overflow:auto; background:#161618; border:1px solid rgba(255,255,255,.12); border-radius:20px; padding:26px 24px; color:#F4F4F5; font-family:var(--font-body); text-align:right; }
+  .om-card h3 { font-size:20px; font-weight:700; margin:0 0 16px; }
+  .om-fld { display:flex; flex-direction:column; gap:5px; margin-bottom:12px; }
+  .om-fld > span { font-size:12.5px; color:rgba(244,244,245,.6); font-weight:600; }
+  .om-fld input { width:100%; box-sizing:border-box; background:#0A0A0A; border:1px solid rgba(255,255,255,.14); color:#F4F4F5; border-radius:10px; padding:11px 12px; font-size:14px; font-family:inherit; outline:none; }
+  .om-fld input[dir="ltr"] { text-align:left; }
+  .om-fld input:focus { border-color:#DD6E2B; }
+  .om-row { display:flex; gap:10px; margin-top:8px; }
+  .om-row button { flex:1; border:none; cursor:pointer; border-radius:11px; font-size:15px; font-weight:700; padding:12px; font-family:inherit; }
+  .om-go { background:#DD6E2B; color:#fff; }
+  .om-cx { background:transparent; color:rgba(244,244,245,.6); border:1px solid rgba(255,255,255,.14); }
   .ep-thumb {
     position:relative; aspect-ratio:16/9; border-radius:16px; overflow:hidden;
     background:linear-gradient(150deg,#2a2620,#15120e); box-shadow:0 8px 28px rgba(0,0,0,.14);
@@ -348,21 +360,7 @@
 <main>
   <!-- ============================ HERO ============================ -->
   <section class="hero" data-screen-label="01 Hero">
-    <div class="hero-bg"><img src="assets/oman/hero-camels.png" alt="" /></div>
-    <div class="wrap hero-inner">
-      <div class="hero-kick">
-        <span class="rule"></span>
-        <span class="eyebrow" data-i18n="hero.kick">A documentary series by Madd</span>
-      </div>
-      <h1 data-i18n="hero.title" data-i18n-en="This is Oman">هذي عُمان</h1>
-      <p class="hero-lead" data-i18n="hero.lead" style="line-height: 9">We document Oman as it is — authentic, alive, and ever-renewing.</p>
-      <div class="hero-meta">
-        <a href="#episodes" class="scroll-cue">
-          <span class="ball"></span>
-          <span data-i18n="hero.scroll">Watch the episodes</span>
-        </a>
-      </div>
-    </div>
+    <div class="hero-bg"><img src="assets/oman/hero-banner.png" data-cms-img="oman.hero" alt="هذي عُمان — نوثّق عُمان بصورة تستاهلها" /></div>
   </section>
 
   <!-- ============================ IDEA ============================ -->
@@ -381,7 +379,7 @@
       </div>
       <div class="idea-media reveal">
         <div class="frame">
-          <img src="assets/oman/frankincense.jpg" alt="Frankincense tree, Dhofar" />
+          <img src="assets/oman/frankincense.jpg" data-cms-img="oman.idea" alt="Frankincense tree, Dhofar" />
           <span class="cap" data-i18n="idea.cap">Frankincense trees · Dhofar</span>
         </div>
         <img class="star" src="assets/oman/star.png" alt="" aria-hidden="true" />
@@ -429,12 +427,12 @@
         <p data-i18n="gal.p">Months on the road — in tents, on cliffs, and in the homes of the people who make Oman what it is.</p>
       </div>
       <div class="gal-grid reveal">
-        <div class="gal-item wide big"><img src="assets/oman/tent-elder.jpg" alt="" /></div>
-        <div class="gal-item tall"><img src="assets/oman/house-interior.jpg" alt="" /></div>
-        <div class="gal-item"><img src="assets/oman/men-khanjar.jpg" alt="" /></div>
-        <div class="gal-item"><img src="assets/oman/fog-interview.jpg" alt="" /></div>
-        <div class="gal-item wide"><img src="assets/oman/hero-camels.jpg" alt="" /></div>
-        <div class="gal-item tall"><img src="assets/oman/frankincense.jpg" alt="" /></div>
+        <div class="gal-item wide"><img src="assets/oman/tent-elder.jpg" data-cms-img="oman.gal.1" alt="" /></div>
+        <div class="gal-item"><img src="assets/oman/house-interior.jpg" data-cms-img="oman.gal.2" alt="" /></div>
+        <div class="gal-item"><img src="assets/oman/men-khanjar.jpg" data-cms-img="oman.gal.3" alt="" /></div>
+        <div class="gal-item"><img src="assets/oman/fog-interview.jpg" data-cms-img="oman.gal.4" alt="" /></div>
+        <div class="gal-item"><img src="assets/oman/frankincense.jpg" data-cms-img="oman.gal.5" alt="" /></div>
+        <div class="gal-item wide"><img src="assets/oman/hero-camels.jpg" data-cms-img="oman.gal.6" alt="" /></div>
       </div>
     </div>
   </section>
@@ -445,7 +443,7 @@
   <div class="wrap">
     <span class="f-brand">هذي عُمان</span>
     <span data-i18n="foot.copy">© 2026 Madd Agency · A documentary series</span>
-    <span><a href="mailto:Marhaba@madd.om">Marhaba@madd.om</a> &nbsp;·&nbsp; <a href="dashboard.html" data-i18n="foot.staff">Staff login</a></span>
+    <span><a href="mailto:Marhaba@madd.om">Marhaba@madd.om</a> &nbsp;·&nbsp; <a href="dashboard.html" data-cms-skip data-i18n="foot.staff" onclick="if(window.MaddEdit){MaddEdit.login();return false;}">Staff login</a></span>
   </div>
 </footer>
 
@@ -480,10 +478,18 @@
     var cmsEps = JSON.parse(localStorage.getItem('madd:cms:episodes')||'[]') || [];
     cmsEps.forEach(function(ep){
       var s = data.seasons[seasonIndex(ep.season)];
-      if(s){ (s.episodes = s.episodes || []).push(ep); }
+      if(s){ ep._cmsId = ep._cmsId || ep.id; (s.episodes = s.episodes || []).push(ep); }
     });
   } catch(e){}
   var lang = 'en', activeSeason = 0;
+
+  /* ---------- edit-mode CMS for episodes/seasons ---------- */
+  var K_ADDEP='madd:cms:episodes', K_SEASONS='madd:cms:seasons', K_EPOV='madd:cms:epOverrides', K_EPDEL='madd:cms:epDeleted';
+  function editOn(){ try{ return sessionStorage.getItem('madd:cms:edit')==='1'; }catch(e){ return false; } }
+  function rdObj(k){ try{ return JSON.parse(localStorage.getItem(k)||'{}')||{}; }catch(e){ return {}; } }
+  function rdArr(k){ try{ return JSON.parse(localStorage.getItem(k)||'[]')||[]; }catch(e){ return []; } }
+  function wr(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ alert('تعذّر الحفظ — الذاكرة ممتلئة.'); return false; } }
+  function epKey(ep,idx){ return ep._cmsId ? ('c:'+ep._cmsId) : ('b:'+activeSeason+':'+idx); }
 
   /* ---------- i18n dictionary (static strings) ---------- */
   var i18n = {
@@ -539,38 +545,129 @@
     Array.prototype.forEach.call(t.querySelectorAll('.season-tab'),function(b){
       b.addEventListener('click',function(){ activeSeason=+b.dataset.i; renderTabs(); renderEpisodes(); });
     });
+    if(editOn()){
+      var add=document.createElement('button');
+      add.type='button'; add.className='season-tab season-add';
+      add.textContent='+ إضافة قسم';
+      add.addEventListener('click',openSeasonForm);
+      t.appendChild(add);
+    }
   }
 
   /* ---------- render episodes ---------- */
   function renderEpisodes(){
     var grid=document.getElementById('epsGrid'); if(!grid) return;
     var season=(data.seasons||[])[activeSeason]; if(!season){ grid.innerHTML=''; return; }
+    var edit=editOn(), OV=rdObj(K_EPOV), DEL=rdArr(K_EPDEL);
 
     var eps=season.episodes||[];
-    grid.innerHTML=eps.map(function(ep){
-      var id=ytId(ep.yt), locked=id?0:1;
-      var t=thumbFor(ep);
+    grid.innerHTML=eps.map(function(ep,idx){
+      var key=epKey(ep,idx);
+      if(DEL.indexOf(key)!==-1) return '';
+      var o=OV[key]||{};
+      var yt=o.yt||ep.yt;
+      var titleTxt=(o['title'+(lang==='ar'?'Ar':'En')]) || field(ep,'title');
+      var id=ytId(yt), locked=id?0:1;
+      var t=ep.thumb||(id?('https://img.youtube.com/vi/'+id+'/hqdefault.jpg'):'');
       var thumbHtml = t
         ? '<img src="'+t+'" alt="" loading="lazy" onerror="this.style.display=\'none\'" />'
         : '<div class="ep-empty"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></div>';
-      return '<article class="ep" data-locked="'+locked+'" data-yt="'+(id||'')+'" data-title="'+field(ep,'title').replace(/"/g,'&quot;')+'">'+
+      var tools = edit ? '<div class="ep-tools"><button type="button" class="ep-tool" data-epedit="'+key+'" title="تعديل">✎</button><button type="button" class="ep-tool del" data-epdel="'+key+'" title="حذف">🗑</button></div>' : '';
+      return '<article class="ep" data-locked="'+locked+'" data-yt="'+(id||'')+'" data-title="'+titleTxt.replace(/"/g,'&quot;')+'">'+
+        tools+
         '<div class="ep-thumb">'+thumbHtml+
           '<span class="ep-num">'+field(ep,'date')+'</span>'+
           '<span class="ep-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>'+
         '</div>'+
         '<div class="ep-info">'+
           '<div class="ep-loc">'+field(ep,'loc')+'</div>'+
-          '<h3 class="ep-title">'+field(ep,'title')+'</h3>'+
+          '<h3 class="ep-title">'+titleTxt+'</h3>'+
           '<p class="ep-desc">'+field(ep,'desc')+'</p>'+
         '</div>'+
       '</article>';
     }).join('');
 
+    if(edit){
+      var add=document.createElement('button');
+      add.type='button'; add.className='ep-add';
+      add.innerHTML='<span class="ep-add-plus">+</span><span>إضافة حلقة جديدة</span>';
+      add.addEventListener('click',function(){ openEpForm(null); });
+      grid.appendChild(add);
+    }
+
+    Array.prototype.forEach.call(grid.querySelectorAll('.ep-tool'),function(b){
+      b.addEventListener('click',function(e){ e.stopPropagation();
+        if(b.dataset.epedit) openEpForm(b.dataset.epedit);
+        else if(b.dataset.epdel) deleteEp(b.dataset.epdel);
+      });
+    });
     Array.prototype.forEach.call(grid.querySelectorAll('.ep'),function(card){
       if(card.dataset.locked==='1') return;
       card.addEventListener('click',function(){ openModal(card.dataset.yt, card.dataset.title); });
     });
     observeReveal();
+  }
+
+  /* ---------- episode add/edit/delete ---------- */
+  function findAddedEp(cid){ var a=rdArr(K_ADDEP); for(var i=0;i<a.length;i++){ if(a[i].id===cid) return a[i]; } return null; }
+  function deleteEp(key){
+    if(!confirm('حذف هذه الحلقة؟')) return;
+    if(key.indexOf('c:')===0){ var cid=key.slice(2); var a=rdArr(K_ADDEP).filter(function(e){return e.id!==cid;}); wr(K_ADDEP,a); }
+    else { var DEL=rdArr(K_EPDEL); if(DEL.indexOf(key)===-1){ DEL.push(key); wr(K_EPDEL,DEL); } }
+    location.reload();
+  }
+  function openEpForm(key){
+    var cur={ num:'', titleAr:'', titleEn:'', yt:'' };
+    if(key){
+      if(key.indexOf('c:')===0){ var ep=findAddedEp(key.slice(2))||{}; cur={ num:ep.dateAr||ep.dateEn||'', titleAr:ep.titleAr||'', titleEn:ep.titleEn||'', yt:ep.yt||'' }; }
+      else { var o=rdObj(K_EPOV)[key]||{}; cur={ num:'', titleAr:o.titleAr||'', titleEn:o.titleEn||'', yt:o.yt||'', builtin:true }; }
+    }
+    var wrap=document.createElement('div'); wrap.className='om-modal';
+    wrap.innerHTML='<div class="om-card"><h3>'+(key?'تعديل الحلقة':'إضافة حلقة جديدة')+'</h3>'+
+      (cur.builtin?'':'<label class="om-fld"><span>رقم الحلقة</span><input data-f="num" type="text" value="'+String(cur.num).replace(/"/g,'&quot;')+'" placeholder="مثال: الحلقة 01" /></label>')+
+      '<label class="om-fld"><span>العنوان (عربي)</span><input data-f="titleAr" type="text" value="'+cur.titleAr.replace(/"/g,'&quot;')+'" /></label>'+
+      '<label class="om-fld"><span>العنوان (إنجليزي)</span><input data-f="titleEn" type="text" dir="ltr" value="'+cur.titleEn.replace(/"/g,'&quot;')+'" /></label>'+
+      '<label class="om-fld"><span>رابط الحلقة (يوتيوب)</span><input data-f="yt" type="text" dir="ltr" value="'+cur.yt.replace(/"/g,'&quot;')+'" placeholder="https://youtu.be/..." /></label>'+
+      '<div class="om-row"><button class="om-go" type="button">حفظ</button><button class="om-cx" type="button">إلغاء</button></div></div>';
+    document.body.appendChild(wrap);
+    function v(f){ var el=wrap.querySelector('[data-f="'+f+'"]'); return el?el.value.trim():''; }
+    wrap.querySelector('.om-cx').addEventListener('click',function(){ wrap.remove(); });
+    wrap.addEventListener('click',function(e){ if(e.target===wrap) wrap.remove(); });
+    wrap.querySelector('.om-go').addEventListener('click',function(){
+      if(key && key.indexOf('c:')===0){
+        var a=rdArr(K_ADDEP); for(var i=0;i<a.length;i++){ if(a[i].id===key.slice(2)){ a[i].dateAr=v('num'); a[i].dateEn=v('num'); a[i].titleAr=v('titleAr'); a[i].titleEn=v('titleEn')||v('titleAr'); a[i].yt=v('yt'); break; } }
+        if(!wr(K_ADDEP,a)) return;
+      } else if(key){
+        var OV=rdObj(K_EPOV); OV[key]={ titleAr:v('titleAr'), titleEn:v('titleEn')||v('titleAr'), yt:v('yt') }; if(!wr(K_EPOV,OV)) return;
+      } else {
+        if(!v('titleAr') && !v('titleEn')){ alert('أدخل العنوان.'); return; }
+        var sn=(data.seasons[activeSeason]||{}); var seasonRef = sn._cmsId || activeSeason;
+        var arr=rdArr(K_ADDEP);
+        arr.push({ id:'ep-'+Date.now().toString(36), season:seasonRef, dateAr:v('num'), dateEn:v('num'), titleAr:v('titleAr'), titleEn:v('titleEn')||v('titleAr'), locAr:'', locEn:'', descAr:'', descEn:'', yt:v('yt') });
+        if(!wr(K_ADDEP,arr)) return;
+      }
+      wrap.remove(); location.reload();
+    });
+    setTimeout(function(){ var fi=wrap.querySelector('[data-f]'); if(fi) fi.focus(); },30);
+  }
+  function openSeasonForm(){
+    var wrap=document.createElement('div'); wrap.className='om-modal';
+    wrap.innerHTML='<div class="om-card"><h3>إضافة قسم / موسم جديد</h3>'+
+      '<label class="om-fld"><span>اسم القسم (عربي)</span><input data-f="titleAr" type="text" placeholder="مثال: الموسم الثالث" /></label>'+
+      '<label class="om-fld"><span>اسم القسم (إنجليزي)</span><input data-f="titleEn" type="text" dir="ltr" placeholder="Season 3" /></label>'+
+      '<label class="om-fld"><span>السنة</span><input data-f="year" type="text" dir="ltr" placeholder="2026" /></label>'+
+      '<div class="om-row"><button class="om-go" type="button">إضافة</button><button class="om-cx" type="button">إلغاء</button></div></div>';
+    document.body.appendChild(wrap);
+    function v(f){ var el=wrap.querySelector('[data-f="'+f+'"]'); return el?el.value.trim():''; }
+    wrap.querySelector('.om-cx').addEventListener('click',function(){ wrap.remove(); });
+    wrap.addEventListener('click',function(e){ if(e.target===wrap) wrap.remove(); });
+    wrap.querySelector('.om-go').addEventListener('click',function(){
+      if(!v('titleAr') && !v('titleEn')){ alert('أدخل اسم القسم.'); return; }
+      var arr=rdArr(K_SEASONS);
+      arr.push({ id:'s-'+Date.now().toString(36), titleAr:v('titleAr'), titleEn:v('titleEn')||v('titleAr'), yearAr:v('year'), yearEn:v('year') });
+      if(!wr(K_SEASONS,arr)) return; wrap.remove(); location.reload();
+    });
+    setTimeout(function(){ var fi=wrap.querySelector('[data-f]'); if(fi) fi.focus(); },30);
   }
 
   /* ---------- modal ---------- */
@@ -610,6 +707,30 @@
   applyTheme(savedTheme);
   applyLang(savedLang);
 
+  /* Apply page edits made in the dashboard (hero images + texts) */
+  (function(){
+    var C; try{ C=JSON.parse(localStorage.getItem('madd:cms:content')||'{}')||{}; }catch(e){ C={}; }
+    if(C.images) Object.keys(C.images).forEach(function(k){
+      document.querySelectorAll('[data-cms-img="'+k+'"]').forEach(function(el){
+        if(el.tagName==='IMG') el.src=C.images[k]; else el.style.backgroundImage='url('+C.images[k]+')';
+      });
+    });
+    function applyText(){
+      if(!C.text) return; var ar=document.documentElement.lang==='ar';
+      document.querySelectorAll('[data-i18n]').forEach(function(el){
+        var t=C.text[el.getAttribute('data-i18n')]; if(!t) return;
+        var v=ar?(t.ar||t.en):(t.en||t.ar); if(v) el.textContent=v;
+      });
+    }
+    applyText();
+    new MutationObserver(applyText).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  })();
+
+  /* Live link with the dashboard: any CMS change in another tab updates this page instantly */
+  window.addEventListener('storage', function(e){
+    if(e.key && e.key.indexOf('madd:cms:')===0){ location.reload(); }
+  });
+
   document.getElementById('themeBtn').addEventListener('click',function(){ applyTheme(document.body.classList.contains('dark')?'light':'dark'); });
   document.getElementById('langBtn').addEventListener('click',function(){ applyLang(document.documentElement.lang==='ar'?'en':'ar'); });
 
@@ -621,6 +742,9 @@
     document.querySelectorAll('.reveal:not(.in)').forEach(function(e){ io.observe(e); });
   }
   observeReveal();
+
+  /* Re-render episode section with edit tools when edit mode is toggled on */
+  new MutationObserver(function(){ renderTabs(); renderEpisodes(); }).observe(document.documentElement,{attributes:true,attributeFilter:['data-cms-editing']});
 })();
 </script>
 
@@ -645,5 +769,6 @@
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#16130F"/><g transform="translate(50,50)"><path d="M0,-22 L6,-6 22,-6 9,4 14,20 0,10 -14,20 -9,4 -22,-6 -6,-6 Z" fill="#DD6E2B"/></g></svg>
 </template>
 
+<script src="edit-mode.js"></script>
 </body>
 </html>
